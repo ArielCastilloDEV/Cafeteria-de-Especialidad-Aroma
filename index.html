@@ -40,6 +40,76 @@ button { background: #6b3a00; color: white; padding: 10px 20px; border: none; bo
   <p>☕ Sábados: 9 a 22 hs</p>
   <p>☕ Domingos: 10 a 18 hs</p>
 </section>
+<!-- DÍA 4: RESERVAR MESA -->
+<section id="reservar">
+  <h2>Reservar Mesa</h2>
+  <p>Reservá tu lugar y te lo confirmamos por WhatsApp.</p>
 
+  <form id="form-reserva">
+    <label>Nombre:</label><br>
+    <input type="text" id="nombre" placeholder="Tu nombre" required><br><br>
+
+    <label>WhatsApp:</label><br>
+    <input type="tel" id="whatsapp" placeholder="11-xxxx-xxxx" required><br><br>
+
+    <label>Fecha:</label><br>
+    <input type="date" id="fecha" required><br><br>
+
+    <label>Hora:</label><br>
+    <select id="hora" required>
+      <option value="">Elegí un horario</option>
+      <option>09:00</option>
+      <option>10:00</option>
+      <option>11:00</option>
+      <option>16:00</option>
+      <option>17:00</option>
+      <option>18:00</option>
+      <option>19:00</option>
+      <option>20:00</option>
+    </select><br><br>
+
+    <label>Cantidad de personas:</label><br>
+    <select id="personas" required>
+      <option value="">¿Cuántos son?</option>
+      <option>1 persona</option>
+      <option>2 personas</option>
+      <option>3 personas</option>
+      <option>4 personas</option>
+      <option>5+ personas</option>
+    </select><br><br>
+
+    <button type="submit">Reservar Mesa</button>
+  </form>
+
+  <p id="mensaje-reserva"></p>
+</section>
+<!-- DÍA 4 PARTE 2: CONTACTO -->
+<section id="contacto">
+  <h2>Contacto</h2>
+  <p>¡Te esperamos para un buen café!</p>
+
+  <p><strong>Dirección:</strong> Av. Corrientes 1234, Buenos Aires</p>
+  <p><strong>Horarios:</strong> Lun a Vie 8 a 20hs | Sáb 9 a 21hs</p>
+  <p><strong>WhatsApp:</strong> 11-1234-5678</p>
+  <p><strong>Instagram:</strong> @tucafeteria</p>
+
+  <h3>Cómo llegar</h3>
+  <iframe 
+    src="https://www.google.com/maps?q=Av.+Corrientes+Buenos+Aires&output=embed"
+    width="100%" 
+    height="250" 
+    style="border:0;" 
+    loading="lazy">
+  </iframe>
+</section>
+<script>
+  document.getElementById('form-reserva').addEventListener('submit', function(e){
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value;
+    document.getElementById('mensaje-reserva').innerText = 
+    "¡Gracias " + nombre + "! Tu reserva fue recibida. Te confirmamos por WhatsApp.";
+    this.reset();
+  });
+</script>
 </body>
 </html>
